@@ -1,0 +1,33 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+rust_library {
+    name: "libhwtrust_private_key",
+    crate_name: "hwtrust_private_key",
+    defaults: ["sdv@rust_defaults"],
+    srcs: ["src/hwtrust_private_key.rs"],
+    rustlibs: [
+        "libanyhow",
+        "libcoset",
+        "libhwtrust",
+    ],
+    target: {
+        host: {
+            rlibs: ["libopenssl_static"],
+            dylib: {
+                enabled: false,
+            },
+        },
+        android: {
+            rustlibs: ["libopenssl"],
+        },
+    },
+    product_available: true,
+    vendor_available: true,
+    host_supported: true,
+    visibility: [
+        "//system/software_defined_vehicle/core_services/service_discovery/vvmtruststore",
+    ],
+    min_sdk_version: "35",
+}
