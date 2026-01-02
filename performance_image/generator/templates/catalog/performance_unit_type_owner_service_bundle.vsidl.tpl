@@ -1,0 +1,39 @@
+{#- Copyright (C) 2026 The Android Open Source Project -#}
+{#- -#}
+{#- Licensed under the Apache License, Version 2.0 (the "License"); -#}
+{#- you may not use this file except in compliance with the License. -#}
+{#- You may obtain a copy of the License at -#}
+{#- -#}
+{#-     http://www.apache.org/licenses/LICENSE-2.0 -#}
+{#- -#}
+{#- Unless required by applicable law or agreed to in writing, software -#}
+{#- distributed under the License is distributed on an "AS IS" BASIS, -#}
+{#- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. -#}
+{#- See the License for the specific language governing permissions and -#}
+{#- limitations under the License. -#}
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file: //system/software_defined_vehicle/core_services/vsidl/protos/sdv/vsidl/v1/syntax.proto
+# proto-message: VsidlEntry
+
+package: "com.sdv.google.performance.unit_type_owner"
+
+# Defines a service bundle that owns the unit type that is used by each generated bundle to publish and subscribe to.
+service_bundle \{
+  name: "PerformanceUnitTypeOwnerServiceBundle"
+
+  client \{
+    service: "com.sdv.google.orchestrator.CustomStateService"
+  }
+}
