@@ -27,7 +27,7 @@ rust_library {
     vendor_available: true,
     host_supported: true,
     visibility: [
-        "//system/software_defined_vehicle/core_services/service_discovery/vvmtruststore",
+        "//system/software_defined_vehicle/middleware/service_discovery/vvmtruststore",
     ],
     min_sdk_version: "35",
 }
