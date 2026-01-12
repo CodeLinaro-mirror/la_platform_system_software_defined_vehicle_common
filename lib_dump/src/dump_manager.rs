@@ -45,7 +45,7 @@ pub trait DumpStateReporter: Send + Sync {
 
 impl DumpManager {
     /// Constructor
-    fn new(agent_name: &'static str) -> Self {
+    pub fn new(agent_name: &'static str) -> Self {
         DumpManager {
             name: agent_name,
             status: None.into(),
@@ -73,6 +73,37 @@ impl DumpManager {
         let mut reporters = self.reporters.lock().unwrap();
         let weak_ref_reporter = Arc::downgrade(reporter) as Weak<dyn DumpStateReporter>;
         reporters.push((name_tag, weak_ref_reporter));
+    }
+
+    /// Dump the SDV agent stats.
+    pub fn dump(&self, writer: &mut dyn Write, args: &[&CStr]) -> Result<(), binder::StatusCode> {
+        let delimiter = b"----------------\n";
+        let _ = writeln!(writer, "AGENT NAME: {}", self.name);
+        let _ = {
+            let fqin = self.fqin.lock().unwrap();
+            let fqin_report = if let Some(f) = fqin.as_ref() { f } else { "UNTRACKED" };
+            writeln!(writer, "AGENT FQIN: {fqin_report}")
+        };
+        let _ = {
+            let status = self.status.lock().unwrap();
+            let status_report = if let Some(s) = status.as_ref() { s } else { "UNTRACKED" };
+            writeln!(writer, "AGENT STATE: {status_report}")
+        };
+        let _ = writer.write(delimiter);
+        let _ = writer.write(delimiter);
+        let _ = writeln!(writer, "INTERNAL STATE REPORTERS:\n");
+
+        self.reporters.lock().unwrap().iter().for_each(|data| {
+            let _ = writeln!(writer, "*NAME: {}\n*REPORT:", data.0);
+            let reporter = data.1.upgrade();
+            if let Some(reporter) = reporter {
+                let _ = reporter.dump(writer, args);
+            } else {
+                let _ = writer.write(b"DROPPED!\n");
+            }
+            let _ = writer.write(delimiter);
+        });
+        Ok(())
     }
 }
 
@@ -117,33 +148,7 @@ const DUMP_BINDER_ID_PREFIX: &str = "com.google.sdv.ISdvAgent/";
 impl ISdvAgent for DumpBinder {}
 impl binder::Interface for DumpBinder {
     fn dump(&self, writer: &mut dyn Write, args: &[&CStr]) -> Result<(), binder::StatusCode> {
-        let delimiter = b"----------------\n";
-        let _ = writeln!(writer, "AGENT NAME: {}", self.manager.name);
-        let _ = {
-            let fqin = self.manager.fqin.lock().unwrap();
-            let fqin_report = if let Some(f) = fqin.as_ref() { f } else { "UNTRACKED" };
-            writeln!(writer, "AGENT FQIN: {fqin_report}")
-        };
-        let _ = {
-            let status = self.manager.status.lock().unwrap();
-            let status_report = if let Some(s) = status.as_ref() { s } else { "UNTRACKED" };
-            writeln!(writer, "AGENT STATE: {status_report}")
-        };
-        let _ = writer.write(delimiter);
-        let _ = writer.write(delimiter);
-        let _ = writeln!(writer, "INTERNAL STATE REPORTERS:\n");
-
-        self.manager.reporters.lock().unwrap().iter().for_each(|data| {
-            let _ = writeln!(writer, "*NAME: {}\n*REPORT:", data.0);
-            let reporter = data.1.upgrade();
-            if let Some(reporter) = reporter {
-                let _ = reporter.dump(writer, args);
-            } else {
-                let _ = writer.write(b"DROPPED!\n");
-            }
-            let _ = writer.write(delimiter);
-        });
-        Ok(())
+        self.manager.dump(writer, args)
     }
 }
 
