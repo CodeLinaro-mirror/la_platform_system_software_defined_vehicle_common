@@ -11,25 +11,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# proto-file: //system/software_defined_vehicle/core_services/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-file:
+# //system/software_defined_vehicle/core_services/service_authz/proto/sdv/authz/policy/acl_policy.proto
 # proto-message: AclPolicy
 
-acls {
-    name: "Perf-Internal"
-    include: "com.sdv.google.performance.*"
-}
+acls { name: "Perf-Internal" include: "com.sdv.google.performance.*" }
 
-acls {
-    name: "HM-Heartbeat"
-    include: "com.sdv.google.health.HealthMonitorServiceBundle"
-}
+acls { name: "HM-Heartbeat" include: "com.sdv.google.health.HealthMonitorServiceBundle" }
 
 service_units {
-    name: "com-sdv-google-performance-unit-type-owner-performance-unique"
-    acl_names: "Perf-Internal"
+  name: "com-sdv-google-performance-unit-type-owner-performance-unique"
+  acl_names: "Perf-Internal"
 }
 
-service_units {
-    name: "com-sdv-google-health-service-heartbeat-unique"
-    acl_names: "HM-Heartbeat"
-}
+service_units { name: "com-sdv-google-health-service-heartbeat-unique" acl_names: "HM-Heartbeat" }
