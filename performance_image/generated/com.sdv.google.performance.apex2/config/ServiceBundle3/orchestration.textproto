@@ -11,7 +11,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# proto-file: system/software_defined_vehicle/orchestration/src/distributed_config/protos/service_bundle_config.proto
+# proto-file:
+# system/software_defined_vehicle/orchestration/src/distributed_config/protos/service_bundle_config.proto
 # proto-message: ServiceBundleConfig
 
 service_bundle_name: "ServiceBundle3"
@@ -20,18 +21,11 @@ instance: "instance0"
 
 state {
   condition {
-    or {
-      power_state: "POWER_OFF_EXIT"
-      power_state: "ON"
-      power_state: "SUSPEND_TO_RAM_EXIT"
-    }
+    or { power_state: "POWER_OFF_EXIT" power_state: "ON" power_state: "SUSPEND_TO_RAM_EXIT" }
   }
 
-  instances_states {
-    started: "instance0"
-  }
+  instances_states { started: "instance0" }
 }
-
 
 state {
   condition {
@@ -42,20 +36,11 @@ state {
     }
   }
 
-  instances_states {
-    created: "instance0"
-  }
+  instances_states { created: "instance0" }
 }
 
 state {
-  condition {
-    custom_state {
-      mode: "performance_control"
-      state: "destroy"
-    }
-  }
+  condition { custom_state { mode: "performance_control" state: "destroy" } }
 
-  instances_states {
-    destroyed: "instance0"
-  }
+  instances_states { destroyed: "instance0" }
 }
