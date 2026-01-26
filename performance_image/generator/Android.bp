@@ -30,7 +30,6 @@ rust_defaults {
         "libheck",
         "libchrono",
         "libserde",
-        "libsdv_skeleton",
         "libwalkdir",
     ],
     proc_macros: ["libserde_derive"],
