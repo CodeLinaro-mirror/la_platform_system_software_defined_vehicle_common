@@ -16,15 +16,18 @@
 //! performance setup generator
 
 mod catalog;
+mod gen_key_utils;
 
-use std::path::PathBuf;
-
+use crate::gen_key_utils::create_pk8;
+use crate::gen_key_utils::create_public_key;
+use crate::gen_key_utils::create_x509;
+use crate::gen_key_utils::extract_public_key;
 use anyhow::anyhow;
 use performance_image_generator_proto::config::Config;
 use protobuf::text_format;
-use sdv_skeleton::apex::main::*;
 use serde_derive::Serialize;
 use std::path::Path;
+use std::path::PathBuf;
 use std::{env, fs};
 use tinytemplate::TinyTemplate;
 
