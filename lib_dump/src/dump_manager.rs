@@ -19,7 +19,6 @@
 pub use binder::ProcessState;
 use google_sdv_agent::aidl::google::sdv::agent::ISdvAgent::{BnSdvAgent, ISdvAgent};
 use log::warn;
-use sdv_comms::id::ServiceFqin;
 use std::{
     ffi::CStr,
     fmt::Display,
@@ -60,8 +59,8 @@ impl DumpManager {
     }
 
     /// Allows agent to optionally report their fqin
-    pub fn set_self_fqin(&self, fqin: &ServiceFqin) {
-        *self.fqin.lock().unwrap() = Some(fqin.to_string());
+    pub fn set_self_fqin(&self, fqin: String) {
+        *self.fqin.lock().unwrap() = Some(fqin);
     }
 
     /// Add DumpStateReporter to DumpManager
