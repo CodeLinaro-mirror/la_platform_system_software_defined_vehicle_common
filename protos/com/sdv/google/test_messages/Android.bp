@@ -1,0 +1,92 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+    default_team: "trendy_team_automotive",
+}
+
+filegroup {
+    name: "sdv_test_messages",
+    srcs: [
+        "*.proto",
+    ],
+}
+
+filegroup {
+    name: "system_software_defined_vehicle_core_services_common_protos_com_sdv_google_test_messages",
+    srcs: [
+        "**/*",
+    ],
+}
+
+rust_protobuf {
+    name: "libsdv_proto_test_messages",
+    crate_name: "sdv_proto_test_messages",
+    protos: [":sdv_test_messages"],
+    source_stem: "sdv_proto_test_messages_rust_source",
+    rustlibs: [
+        "libvsidl_v1_proto_rs",
+    ],
+    host_supported: true,
+    vendor_available: true,
+    product_available: true,
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    min_sdk_version: "34",
+    proto_flags: [
+        "-I external/protobuf/src",
+    ],
+}
+
+rust_defaults {
+    name: "libsdv_test_messages_defaults",
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_tracing@rust_defaults",
+    ],
+    srcs: ["lib.rs"],
+    rustlibs: [
+        "libprotobuf",
+        "libsdv_proto_test_messages",
+        "libsdv_mw_rs_comms",
+    ],
+    vendor_available: true,
+    product_available: true,
+    min_sdk_version: "34",
+}
+
+rust_library {
+    name: "libsdv_test_messages",
+    crate_name: "sdv_test_messages",
+    defaults: [
+        "libsdv_test_messages_defaults",
+    ],
+}
+
+rust_test {
+    name: "sdv_core_core_services_unit_proto_test_messages_test",
+    defaults: ["libsdv_test_messages_defaults"],
+    test_suites: [
+        // keep-sorted start
+        "automotive-sdv-tests",
+        "general-tests",
+        // keep-sorted end
+    ],
+    test_options: {
+        unit_test: true,
+    },
+}
