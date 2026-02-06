@@ -25,7 +25,6 @@ rust_defaults {
     rustlibs: [
         "google.sdv.agent-rust",
         "libbinder_rs",
-        "libsdv_comms_rs",
         "liblog_rust",
     ],
 }
