@@ -27,7 +27,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.google.performance"
+package: "com.android.sdv.performance"
 
 # Defining a service bundle sample which
 # - Registers at the local health monitor for service heartbeat monitoring.
@@ -47,10 +47,10 @@ service_bundle \{
   }
 
   publisher \{
-    message: "com.sdv.google.performance.unit_type_owner.Performance"
+    message: "com.android.sdv.performance.unit_type_owner.Performance"
   }
 
   subscriber \{
-    message: "com.sdv.google.performance.unit_type_owner.Performance"
+    message: "com.android.sdv.performance.unit_type_owner.Performance"
   }
 }
