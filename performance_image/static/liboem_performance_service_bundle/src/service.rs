@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-use com_sdv_google_health_health_monitor_registration_service_rpc::Client as HealthMonitorClient;
+use com_android_sdv_health_health_monitor_registration_service_rpc::Client as HealthMonitorClient;
 use futures::StreamExt;
 use health_api::{
     health_config::HealthConfiguration,
@@ -300,7 +300,7 @@ async fn wait_for_hm_rpc_to_be_available(
             .create_rpc_client::<HealthMonitorClient>(
                 UnitName::builder()
                     .vm_name(vm_name)
-                    .package_name("com.sdv.google.health")
+                    .package_name("com.android.sdv.health")
                     .bundle_name("HealthMonitorServiceBundle")
                     .service_unit_name(HealthMonitorClient::DEFAULT_UNIT_NAME)
                     .build()

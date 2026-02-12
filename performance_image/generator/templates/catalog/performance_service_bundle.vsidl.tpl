@@ -38,12 +38,12 @@ service_bundle \{
 
   # Service bundle should register at HM for service heartbeat monitoring.
   client \{
-    service: "com.sdv.google.health.HealthMonitorRegistrationService"
+    service: "com.android.sdv.health.HealthMonitorRegistrationService"
   }
 
   # Only local HealthMonitor should be allowed to read service heartbeats.
   publisher \{
-    message: "com.sdv.google.health.ServiceHeartbeat"
+    message: "com.android.sdv.health.ServiceHeartbeat"
   }
 
   publisher \{

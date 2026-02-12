@@ -32,7 +32,7 @@ rust_defaults {
     ],
     rustlibs: [
         "libanyhow",
-        "libcom_sdv_google_health_health_monitor_registration_service_rpc_rs",
+        "libcom_android_sdv_health_health_monitor_registration_service_rpc_rs",
         "libfutures",
         "libhealth_api",
         "liblog_rust",

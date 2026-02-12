@@ -35,7 +35,7 @@ acls \{
 
 acls \{
     name: "HM-Heartbeat"
-    include: "com.sdv.google.health.HealthMonitorServiceBundle"
+    include: "com.android.sdv.health.HealthMonitorServiceBundle"
 }
 
 service_units \{
@@ -44,6 +44,6 @@ service_units \{
 }
 
 service_units \{
-    name: "com-sdv-google-health-service-heartbeat-unique"
+    name: "com-android-sdv-health-service-heartbeat-unique"
     acl_names: "HM-Heartbeat"
 }
