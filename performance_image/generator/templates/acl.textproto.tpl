@@ -30,7 +30,7 @@
 
 acls \{
     name: "Perf-Internal"
-    include: "com.sdv.google.performance.*"
+    include: "com.android.sdv.performance.*"
 }
 
 acls \{
@@ -39,7 +39,7 @@ acls \{
 }
 
 service_units \{
-    name: "com-sdv-google-performance-unit-type-owner-performance-unique"
+    name: "com-android-sdv-performance-unit-type-owner-performance-unique"
     acl_names: "Perf-Internal"
 }
 

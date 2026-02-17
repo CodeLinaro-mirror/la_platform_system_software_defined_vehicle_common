@@ -32,7 +32,7 @@ use protobuf::well_known_types::timestamp::Timestamp;
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::ContextRef;
 use sdv_lifecycle_client::service_bundle::ServiceBundle;
-use sdv_mw_rs_com_sdv_google_performance_performance_service_bundle::{
+use sdv_mw_rs_com_android_sdv_performance_performance_service_bundle::{
     publisher::Variant as PerformancePubVariant, subscriber::Variant as PerformanceSubsVariant,
     PerformanceServiceBundle as PerformanceServiceBundleMw,
 };

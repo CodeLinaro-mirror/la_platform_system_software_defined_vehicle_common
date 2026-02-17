@@ -27,7 +27,7 @@ rust_binary {
     rustlibs: [
         "libprotobuf",
         "libsdv_orch_api_stable",
-        "libsdv_mw_rs_com_sdv_google_performance_unit_type_owner_performance_unit_type_owner_service_bundle",
+        "libsdv_mw_rs_com_android_sdv_performance_unit_type_owner_performance_unit_type_owner_service_bundle",
         "libcom_sdv_google_orchestrator_custom_state_service_rpc_rs",
         "libsdv_mw_rs_sdv_comms",
         "libsdv_mw_rs_comms",

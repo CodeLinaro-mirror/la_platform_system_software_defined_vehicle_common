@@ -39,7 +39,7 @@ rust_defaults {
         "libprotobuf",
         "libsdv_comms_rs",
         "libsdv_lifecycle_client_rust",
-        "libsdv_mw_rs_com_sdv_google_performance_performance_service_bundle",
+        "libsdv_mw_rs_com_android_sdv_performance_performance_service_bundle",
         "libsdv_mw_rs_comms",
         "libsdv_mw_rs_sdv_comms",
         "libsdv_performance_proto",
