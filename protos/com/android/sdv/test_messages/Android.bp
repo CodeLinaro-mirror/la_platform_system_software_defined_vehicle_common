@@ -25,7 +25,7 @@ filegroup {
 }
 
 filegroup {
-    name: "system_software_defined_vehicle_core_services_common_protos_com_sdv_google_test_messages",
+    name: "system_software_defined_vehicle_core_services_common_protos_com_android_sdv_test_messages",
     srcs: [
         "**/*",
     ],

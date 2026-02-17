@@ -16,7 +16,7 @@
 
 syntax = "proto3";
 
-package com.sdv.google.test_messages;
+package com.android.sdv.test_messages;
 
 import "nested_test_message.proto";
 import "sdv/vsidl/v1/annotations.proto";
