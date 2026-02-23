@@ -27,7 +27,7 @@
 
 syntax = "proto3";
 
-package com.sdv.google.performance.unit_type_owner;
+package com.android.sdv.performance.unit_type_owner;
 
 import "sdv/vsidl/v1/annotations.proto";
 
