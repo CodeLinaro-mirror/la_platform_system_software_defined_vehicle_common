@@ -23,5 +23,5 @@ sdv_service_bundle_metadata {
   # Reference the manifest itself to mark this as a config-only declaration.
   native_library_path: "etc/sdv_service_bundles_manifest.textproto"
   orchestration_config_path: "etc/orch/performance/custom_modes_dispatcher.textproto"
-  access_control_list_policy_path: "etc/PerformanceUnitTypeOwnerServiceBundle/acl.textproto"
+  authorization_policy_path: "etc/PerformanceUnitTypeOwnerServiceBundle/acl.textproto"
 }
