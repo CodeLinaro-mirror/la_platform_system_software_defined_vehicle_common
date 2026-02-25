@@ -15,7 +15,7 @@
  */
 //! Sample used to send custom updates to the performance_control mode.
 
-use com_sdv_google_orchestrator_custom_state_service_rpc::Client;
+use com_android_sdv_orchestrator_custom_state_service_rpc::Client;
 use protobuf::well_known_types::timestamp::Timestamp;
 use protobuf::MessageField;
 use sdv_comms::id::ServiceFqin;
