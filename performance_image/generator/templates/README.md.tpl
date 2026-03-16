@@ -38,7 +38,7 @@ SDV_PERF_PACKAGES = \
 {{- for apex in apexes}}
     {apex.package_name} \
 {{- endfor}}
-    com.android.sdv.someip \
+    com.sdv.someip \
     libhealth_vsidl_with_bp_file-vsidl-config.binpb \
     sdv_vsomeip_vehicle_health_monitor_sample_target \
     test_vm_health_subscriber \
