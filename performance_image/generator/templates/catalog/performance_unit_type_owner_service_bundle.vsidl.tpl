@@ -34,6 +34,6 @@ service_bundle \{
   name: "PerformanceUnitTypeOwnerServiceBundle"
 
   client \{
-    service: "com.sdv.google.orchestrator.CustomStateService"
+    service: "com.android.sdv.orchestrator.CustomStateService"
   }
 }
