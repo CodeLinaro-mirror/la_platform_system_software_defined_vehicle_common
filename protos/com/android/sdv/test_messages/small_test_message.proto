@@ -1,0 +1,54 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto3";
+
+package com.android.sdv.test_messages;
+
+import "sdv/vsidl/v1/annotations.proto";
+
+// Unix Timestamp
+// We do not use .google.protobuf.Timestamp because they use signed numbers
+message Timestamp {
+  // Represents seconds of UTC time since Unix epoch
+  // 1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to
+  // 9999-12-31T23:59:59Z inclusive.
+  uint64 seconds = 1;
+
+  // Fractions of a second at nanosecond resolution.
+  uint32 nanos = 2;
+}
+
+enum MessageVariants {
+  ONE = 0;
+  TWO = 1;
+}
+
+message SmallTestMessage {
+  option (.sdv.vsidl.v1.publication) = {
+    model: SINGLE_PUB
+    message_count: 50
+    instances_enum: "MessageVariants"
+  };
+
+  // Identifier to see how many messages are sent / received.
+  // Starts at 0 and then counts up by one for every sent message.
+  uint32 id = 1;
+  // Time at which this message was sent.
+  // Assuming sender and receiver have synchronized clocks, this
+  // enables latency measurements.
+  Timestamp timestamp = 2;
+}

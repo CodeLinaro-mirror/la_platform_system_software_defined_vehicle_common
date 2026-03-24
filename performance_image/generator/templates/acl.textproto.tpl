@@ -25,25 +25,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # proto-file:
-# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
-acls \{
-    name: "Perf-Internal"
-    include: "com.sdv.google.performance.*"
-}
+acls \{ name: "Perf-Internal" include: "com.android.sdv.performance.*" }
 
-acls \{
-    name: "HM-Heartbeat"
-    include: "com.sdv.google.health.HealthMonitorServiceBundle"
-}
+acls \{ name: "HM-Heartbeat" include: "com.android.sdv.health.HealthMonitorServiceBundle" }
 
 service_units \{
-    name: "com-sdv-google-performance-unit-type-owner-performance-unique"
-    acl_names: "Perf-Internal"
+  name: "com-android-sdv-performance-unit-type-owner-performance-unique"
+  acl_names: "Perf-Internal"
 }
 
-service_units \{
-    name: "com-sdv-google-health-service-heartbeat-unique"
-    acl_names: "HM-Heartbeat"
-}
+service_units \{ name: "com-android-sdv-health-service-heartbeat-unique" acl_names: "HM-Heartbeat" }

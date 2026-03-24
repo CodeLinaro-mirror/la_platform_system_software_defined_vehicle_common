@@ -24,7 +24,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# proto-file: system/software_defined_vehicle/orchestration/src/distributed_config/protos/service_bundle_config.proto
+# proto-file:
+# system/software_defined_vehicle/orchestration/src/distributed_config/protos/service_bundle_config.proto
 # proto-message: ServiceBundleConfig
 
 service_bundle_name: "{name}"
@@ -36,20 +37,13 @@ instance: "{instance}"
 
 state \{
   condition \{
-    or \{
-      power_state: "POWER_OFF_EXIT"
-      power_state: "ON"
-      power_state: "SUSPEND_TO_RAM_EXIT"
-    }
+    or \{ power_state: "POWER_OFF_EXIT" power_state: "ON" power_state: "SUSPEND_TO_RAM_EXIT" }
   }
 
-  instances_states \{
-    {{- for instance in instances}}
-    started: "{instance}"
-    {{- endfor}}
+  instances_states \{ {{for instance in instances -}}
+    started: "{instance}" {{endfor -}}
   }
 }
-
 
 state \{
   condition \{
@@ -60,24 +54,15 @@ state \{
     }
   }
 
-  instances_states \{
-    {{- for instance in instances}}
-    created: "{instance}"
-    {{- endfor}}
+  instances_states \{ {{for instance in instances -}}
+    created: "{instance}" {{endfor -}}
   }
 }
 
 state \{
-  condition \{
-    custom_state \{
-      mode: "performance_control"
-      state: "destroy"
-    }
-  }
+  condition \{ custom_state \{ mode: "performance_control" state: "destroy" } }
 
-  instances_states \{
-    {{- for instance in instances}}
-    destroyed: "{instance}"
-    {{- endfor}}
+  instances_states \{ {{for instance in instances -}}
+    destroyed: "{instance}" {{endfor -}}
   }
 }

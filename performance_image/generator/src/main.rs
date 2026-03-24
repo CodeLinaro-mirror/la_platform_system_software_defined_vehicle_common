@@ -102,7 +102,7 @@ fn main() -> anyhow::Result<()> {
 
     let image_ctx = ImageContext {
         apexes: (0..config.apex_count)
-            .map(|i| format!("com.sdv.google.performance.apex{i}"))
+            .map(|i| format!("com.android.sdv.performance.apex{i}"))
             .map(|package_name| ApexContext {
                 package_name: package_name.clone(),
                 lib_name: if config.prefer_rlib {
