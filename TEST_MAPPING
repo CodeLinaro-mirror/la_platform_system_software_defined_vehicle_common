@@ -14,6 +14,9 @@
 {
   "sdv_core_services_presubmit": [
     {
+      "name": "sdv_core_common_protos_utils_test"
+    },
+    {
       "name": "sdv_core_core_services_unit_lib_sdv_dump_test"
     }
   ]

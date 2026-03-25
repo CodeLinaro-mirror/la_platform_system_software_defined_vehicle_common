@@ -25,3 +25,13 @@ service_units {
 }
 
 service_units { name: "com-android-sdv-health-service-heartbeat-unique" acl_names: "HM-Heartbeat" }
+
+subscriber {
+  message: "com.android.sdv.performance.unit_type_owner.Performance"
+  topic: "com-android-sdv-performance-unit-type-owner-performance-unique"
+}
+
+publisher {
+  message: "com.android.sdv.performance.unit_type_owner.Performance"
+  topic: "com-android-sdv-performance-unit-type-owner-performance-unique"
+}
