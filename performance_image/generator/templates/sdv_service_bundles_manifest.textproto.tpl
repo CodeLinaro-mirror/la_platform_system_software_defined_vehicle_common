@@ -24,17 +24,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# proto-file: //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
+# proto-file:
+# //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
 # proto-message: SdvServiceBundleManifestEntry
-
 {{for bundle in bundles}}
 sdv_service_bundle_metadata \{
-    name: "{bundle.name}"
-    version_number: 1
-    version_name: "1"
-    native_library_path: "lib64/{lib_name}.so"
-    orchestration_config_path: "etc/{bundle.name}/orchestration.textproto"
-    access_control_list_policy_path: "etc/{bundle.name}/acl.textproto"
-    health_config_path: "etc/{bundle.name}/health_configuration.textproto"
+  name: "{bundle.name}"
+  version_number: 1
+  version_name: "1"
+  native_library_path: "lib64/{lib_name}.so"
+  orchestration_config_path: "etc/{bundle.name}/orchestration.textproto"
+  authorization_policy_path: "etc/{bundle.name}/acl.textproto"
+  health_config_path: "etc/{bundle.name}/health_configuration.textproto"
 }
 {{endfor-}}

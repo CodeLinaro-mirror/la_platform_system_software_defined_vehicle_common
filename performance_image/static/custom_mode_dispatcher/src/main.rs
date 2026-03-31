@@ -15,12 +15,12 @@
  */
 //! Sample used to send custom updates to the performance_control mode.
 
-use com_sdv_google_orchestrator_custom_state_service_rpc::Client;
+use com_android_sdv_orchestrator_custom_state_service_rpc::Client;
 use protobuf::well_known_types::timestamp::Timestamp;
 use protobuf::MessageField;
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::ContextRef;
-use sdv_mw_rs_com_sdv_google_performance_unit_type_owner_performance_unit_type_owner_service_bundle::PerformanceUnitTypeOwnerServiceBundle;
+use sdv_mw_rs_com_android_sdv_performance_unit_type_owner_performance_unit_type_owner_service_bundle::PerformanceUnitTypeOwnerServiceBundle;
 use sdv_mw_rs_comms::ClientOptions;
 use sdv_mw_rs_comms::RpcClient;
 use sdv_mw_rs_comms::UnitName;
@@ -33,7 +33,7 @@ use std::sync::Arc;
 fn create_context() -> ContextRef {
     let fqin = ServiceFqin::builder()
         .sdv_vm_name("vm")
-        .sdv_package_name("com.sdv.google.performance.unit_type_owner")
+        .sdv_package_name("com.android.sdv.performance.unit_type_owner")
         .service_bundle_name("PerformanceUnitTypeOwnerServiceBundle")
         .service_instance_name("instance")
         .build()
@@ -48,7 +48,7 @@ async fn create_client(comms: SdvComms) -> Client {
         .create_rpc_client::<Client>(
             UnitName::builder()
                 .vm_name(comms.context.get_self_fqin().get_sdv_vm_name())
-                .package_name("com.sdv.google.orchestrator")
+                .package_name("com.android.sdv.orchestrator")
                 .bundle_name("OrchestratorServiceBundle")
                 .service_unit_name(Client::DEFAULT_UNIT_NAME)
                 .build()
