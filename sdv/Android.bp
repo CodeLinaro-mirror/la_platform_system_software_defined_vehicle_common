@@ -40,7 +40,6 @@ rust_library {
         "libsdv_log_rust",
 
         // middleware
-        "libsdv_mw_local_comms",
         "libsdv_mw_rs_comms",
         "libsdv_mw_rs_sdv_comms",
         "libsdv_mw_clientlib",

@@ -43,7 +43,6 @@ pub mod log {
 
 /// SDV middleware
 pub mod mw {
-    pub use sdv_mw_local_comms::*;
     pub use sdv_mw_rs_comms::*;
     pub use sdv_mw_rs_sdv_comms::*;
     /// SDV middleware clientlib
