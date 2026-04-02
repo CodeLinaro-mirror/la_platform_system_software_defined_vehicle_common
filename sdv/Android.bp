@@ -18,7 +18,10 @@ package {
 rust_library {
     name: "libsdv_rs",
     crate_name: "sdv",
-    defaults: ["sdv@rust_defaults"],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_tracing_init@rust_defaults",
+    ],
     srcs: [
         "src/lib.rs",
     ],
@@ -44,9 +47,6 @@ rust_library {
 
         // status
         "libsdv_status_rs",
-
-        // tracing
-        "libsdv_tracing_rust",
     ],
     system_ext_specific: true,
     product_available: true,
