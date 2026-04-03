@@ -28,13 +28,10 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls \{ name: "Perf-Internal" include: "com.android.sdv.performance.*" }
+subscriber \{ message: "com.android.sdv.performance.unit_type_owner.Performance" topic: "com-android-sdv-performance-unit-type-owner-performance-unique" }
 
-acls \{ name: "HM-Heartbeat" include: "com.android.sdv.health.HealthMonitorServiceBundle" }
+publisher \{ message: "com.android.sdv.performance.unit_type_owner.Performance" topic: "com-android-sdv-performance-unit-type-owner-performance-unique" }
 
-service_units \{
-  name: "com-android-sdv-performance-unit-type-owner-performance-unique"
-  acl_names: "Perf-Internal"
-}
+publisher \{ message: "com.android.sdv.health.ServiceHeartbeat" topic: "com-android-sdv-health-service-heartbeat-unique" }
 
-service_units \{ name: "com-android-sdv-health-service-heartbeat-unique" acl_names: "HM-Heartbeat" }
+client \{ service: "com.android.sdv.health.HealthMonitorRegistrationService" channel: "com-android-sdv-health-health-monitor-registration-service" }
