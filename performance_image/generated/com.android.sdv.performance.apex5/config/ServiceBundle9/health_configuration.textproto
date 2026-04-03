@@ -14,7 +14,6 @@
 # proto-file: //system/software_defined_vehicle/health_monitor/catalog/health_config.proto
 # proto-message: HealthConfiguration
 
-is_heartbeat_monitored: true
 initial_delay_ms: 100
 period_ms: 100
 num_periods: 2
