@@ -253,17 +253,18 @@ fn compute_field_size(
                 ));
             }
 
-            if let Ok(size) = get_variable_type_max_size(field_size_metadata, message_name) {
-                size + compute_length_size(size)
-            } else {
-                let message_full_name_without_dot = &message_full_name[1..];
-                let message_size = compute_message_size_internal(
-                    message_full_name_without_dot,
-                    messages_computed_sizes,
-                    messages_metadata_set,
-                    recursion_stack,
-                )?;
-                message_size.size + compute_length_size(message_size.size)
+            match get_variable_type_max_size(field_size_metadata, message_name) {
+                Ok(size) => size + compute_length_size(size),
+                _ => {
+                    let message_full_name_without_dot = &message_full_name[1..];
+                    let message_size = compute_message_size_internal(
+                        message_full_name_without_dot,
+                        messages_computed_sizes,
+                        messages_metadata_set,
+                        recursion_stack,
+                    )?;
+                    message_size.size + compute_length_size(message_size.size)
+                }
             }
         }
         Some(Type::TYPE_GROUP) => {
@@ -467,17 +468,18 @@ fn parse_protobuf_well_known_type(
             return Ok(());
         }
 
-        if let Some(message_descriptor) =
-            file_descriptor.message_by_full_name(full_qualified_message_name)
-        {
-            let mut package_name_vec = vec![file_descriptor.package().to_string()];
-            return parse_message(
-                message_descriptor.proto(),
-                message_size_metadata_set,
-                &mut package_name_vec,
-            );
-        } else {
-            bail!("Failed to find message descriptor for {full_qualified_message_name}");
+        match file_descriptor.message_by_full_name(full_qualified_message_name) {
+            Some(message_descriptor) => {
+                let mut package_name_vec = vec![file_descriptor.package().to_string()];
+                return parse_message(
+                    message_descriptor.proto(),
+                    message_size_metadata_set,
+                    &mut package_name_vec,
+                );
+            }
+            _ => {
+                bail!("Failed to find message descriptor for {full_qualified_message_name}");
+            }
         }
     }
 
