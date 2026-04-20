@@ -16,9 +16,9 @@
 
 # Reference image generator
 
-Script for generating build modules for SDV "Performance" Image.
-To be used in `sdv_core_perf_cf` and `sdv_core_perf_arm64` targets to make our performance benchmarks more
-close to what OEM will experience in production.
+Script for generating build modules for SDV "Performance" Image. To be used in
+`aosp_cf_x86_64_sdv_core_perf` and `sdv_core_perf_arm64` targets to make our
+performance benchmarks more close to what OEM will experience in production.
 
 # Usage
 
@@ -34,9 +34,11 @@ m regenerator performance_image_generator
 performance_image_generator
 ```
 
-This will execute generator tool with parameters specified in .../performance_image/generator/config.textproto.
+This will execute generator tool with parameters specified in
+.../performance_image/generator/config.textproto.
 
 ## Execute manual steps
 
-Some post-run manual steps are required to include generated build modules into the VM image.
-Script will provide the required steps in the `README.md` file in the root of the `output_path` (specified in the configuration).
+Some post-run manual steps are required to include generated build modules into
+the VM image. Script will provide the required steps in the `README.md` file in
+the root of the `output_path` (specified in the configuration).
