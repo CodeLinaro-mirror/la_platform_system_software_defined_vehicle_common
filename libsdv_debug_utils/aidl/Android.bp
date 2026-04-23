@@ -37,7 +37,7 @@ aidl_interface {
         },
     },
     visibility: [
-        "//system/software_defined_vehicle/common/lib_dump",
+        "//system/software_defined_vehicle/common/libsdv_debug_utils",
         "//system/tools/aidl/build", // For aidl metadata building purposes
     ],
     frozen: false,

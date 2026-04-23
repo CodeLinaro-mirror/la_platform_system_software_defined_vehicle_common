@@ -14,7 +14,7 @@
   limitations under the License.
 -->
 
-# Libdump testing binary
+# libsdv_debug testing binary
 
-Binary used in integration testing of libdump. Blocks waiting for binder dump()
-requests.
+Binary used in integration testing of libsdv_debug. Blocks waiting for binder dump() and
+shell commands.

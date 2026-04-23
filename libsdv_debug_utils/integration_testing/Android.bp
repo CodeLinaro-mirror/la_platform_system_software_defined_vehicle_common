@@ -12,11 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// This API intends to be used by any SDV Agent, via libsdv_dump.
-
-package google.sdv.agent;
-/**
- * Common SDV agent AIDL interface to provide dump() output.
- */
-
-interface ISdvAgent {}
+rust_binary {
+    name: "com.sdv.google.sample.testing.sdv_debug",
+    srcs: [
+        "main.rs",
+    ],
+    rustlibs: [
+        "libbinder_rs",
+        "libsdv_debug_utils",
+        "libsdv_log_rust",
+    ],
+    system_ext_specific: true,
+    prefer_rlib: true,
+}
