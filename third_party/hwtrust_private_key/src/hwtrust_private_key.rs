@@ -40,6 +40,8 @@ pub mod private_key {
             SignatureKind::Ed25519 => iana::Algorithm::EdDSA,
             SignatureKind::Ec(EcKind::P256) => iana::Algorithm::ES256,
             SignatureKind::Ec(EcKind::P384) => iana::Algorithm::ES384,
+            SignatureKind::MlDsa65 => iana::Algorithm::ML_DSA_65,
+            SignatureKind::MlDsa87 => iana::Algorithm::ML_DSA_87,
         }
     }
 
@@ -122,7 +124,9 @@ pub mod private_key {
         /// Sign the message using the private key.
         pub fn sign(&self, message: &[u8]) -> anyhow::Result<Vec<u8>> {
             let mut signer = match self.kind {
-                SignatureKind::Ed25519 => Signer::new_without_digest(&self.pkey)?,
+                SignatureKind::Ed25519 | SignatureKind::MlDsa65 | SignatureKind::MlDsa87 => {
+                    Signer::new_without_digest(&self.pkey)?
+                }
                 SignatureKind::Ec(ec) => Signer::new(digest_for_ec(ec), &self.pkey)?,
             };
             signer.sign_oneshot_to_vec(message).context("signing message")
