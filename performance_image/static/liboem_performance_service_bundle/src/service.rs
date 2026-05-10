@@ -324,7 +324,7 @@ async fn register_and_report_health(
 ) -> anyhow::Result<()> {
     let fqin = comms.context.get_self_fqin();
     let health_config = read_health_configuration(&fqin);
-    let tick_period = Duration::from_millis(health_config.period_ms.unwrap());
+    let tick_period = Duration::from_millis(health_config.period_ms);
     let publisher: Publisher<ServiceHeartbeat> = mw
         .take_publisher(PerformancePubVariant::<health_api::health_topic::ServiceHeartbeat>::UNIQUE)
         .expect("Failed to create publisher for service heartbeat");
