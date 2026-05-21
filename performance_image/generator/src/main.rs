@@ -184,8 +184,8 @@ fn generate_apex(
         &PathBuf::from(&output_path.join("sdv_service_bundles_manifest.textproto")),
     )?;
     write_bytes_to_file(
-        tt.render("acl.textproto", &apex_ctx)?.as_bytes(),
-        &PathBuf::from(&output_path.join("acl.textproto")),
+        tt.render("permissions.textproto", &apex_ctx)?.as_bytes(),
+        &PathBuf::from(&output_path.join("permissions.textproto")),
     )?;
     write_bytes_to_file(
         tt.render("apex_manifest.json", &apex_ctx)?.as_bytes(),

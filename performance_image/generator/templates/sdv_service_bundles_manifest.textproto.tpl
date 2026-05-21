@@ -34,7 +34,7 @@ sdv_service_bundle_metadata \{
   version_name: "1"
   native_library_path: "lib64/{lib_name}.so"
   orchestration_config_path: "etc/{bundle.name}/orchestration.textproto"
-  authorization_policy_path: "etc/{bundle.name}/acl.textproto"
+  authorization_policy_path: "etc/{bundle.name}/permissions.textproto"
   health_config_path: "etc/{bundle.name}/health_configuration.textproto"
 }
 {{endfor-}}

@@ -21,7 +21,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle0/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle0/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle0/permissions.textproto"
   health_config_path: "etc/ServiceBundle0/health_configuration.textproto"
 }
 
@@ -31,7 +31,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle1/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle1/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle1/permissions.textproto"
   health_config_path: "etc/ServiceBundle1/health_configuration.textproto"
 }
 
@@ -41,7 +41,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle2/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle2/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle2/permissions.textproto"
   health_config_path: "etc/ServiceBundle2/health_configuration.textproto"
 }
 
@@ -51,7 +51,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle3/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle3/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle3/permissions.textproto"
   health_config_path: "etc/ServiceBundle3/health_configuration.textproto"
 }
 
@@ -61,7 +61,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle4/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle4/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle4/permissions.textproto"
   health_config_path: "etc/ServiceBundle4/health_configuration.textproto"
 }
 
@@ -71,7 +71,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle5/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle5/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle5/permissions.textproto"
   health_config_path: "etc/ServiceBundle5/health_configuration.textproto"
 }
 
@@ -81,7 +81,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle6/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle6/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle6/permissions.textproto"
   health_config_path: "etc/ServiceBundle6/health_configuration.textproto"
 }
 
@@ -91,7 +91,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle7/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle7/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle7/permissions.textproto"
   health_config_path: "etc/ServiceBundle7/health_configuration.textproto"
 }
 
@@ -101,7 +101,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle8/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle8/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle8/permissions.textproto"
   health_config_path: "etc/ServiceBundle8/health_configuration.textproto"
 }
 
@@ -111,7 +111,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle9/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle9/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle9/permissions.textproto"
   health_config_path: "etc/ServiceBundle9/health_configuration.textproto"
 }
 
@@ -121,7 +121,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle10/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle10/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle10/permissions.textproto"
   health_config_path: "etc/ServiceBundle10/health_configuration.textproto"
 }
 
@@ -131,7 +131,7 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle11/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle11/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle11/permissions.textproto"
   health_config_path: "etc/ServiceBundle11/health_configuration.textproto"
 }
 
@@ -141,6 +141,6 @@ sdv_service_bundle_metadata {
   version_name: "1"
   native_library_path: "lib64/liboem_performance_multi_service_bundle@static_linked.so"
   orchestration_config_path: "etc/ServiceBundle12/orchestration.textproto"
-  authorization_policy_path: "etc/ServiceBundle12/acl.textproto"
+  authorization_policy_path: "etc/ServiceBundle12/permissions.textproto"
   health_config_path: "etc/ServiceBundle12/health_configuration.textproto"
 }

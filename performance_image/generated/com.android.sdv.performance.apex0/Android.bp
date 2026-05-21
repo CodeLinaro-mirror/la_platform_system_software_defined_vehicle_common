@@ -25,43 +25,43 @@ apex {
     prebuilts: [
         "com.android.sdv.performance.apex0.manifest",
         "com.android.sdv.performance.apex0.linker-config",
-        "com.android.sdv.performance.apex0.ServiceBundle0.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle0.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle0.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle0.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle1.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle1.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle1.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle1.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle2.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle2.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle2.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle2.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle3.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle3.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle3.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle3.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle4.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle4.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle4.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle4.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle5.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle5.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle5.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle5.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle6.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle6.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle6.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle6.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle7.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle7.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle7.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle7.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle8.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle8.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle8.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle8.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle9.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle9.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle9.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle9.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle10.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle10.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle10.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle10.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle11.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle11.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle11.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle11.health_config",
-        "com.android.sdv.performance.apex0.ServiceBundle12.acl_policy",
+        "com.android.sdv.performance.apex0.ServiceBundle12.permissions",
         "com.android.sdv.performance.apex0.ServiceBundle12.orch_config",
         "com.android.sdv.performance.apex0.ServiceBundle12.health_config",
     ],
@@ -101,10 +101,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle0.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle0.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle0",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -125,10 +125,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle1.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle1.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle1",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -149,10 +149,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle2.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle2.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle2",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -173,10 +173,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle3.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle3.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle3",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -197,10 +197,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle4.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle4.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle4",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -221,10 +221,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle5.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle5.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle5",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -245,10 +245,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle6.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle6.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle6",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -269,10 +269,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle7.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle7.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle7",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -293,10 +293,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle8.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle8.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle8",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -317,10 +317,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle9.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle9.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle9",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -341,10 +341,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle10.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle10.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle10",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -365,10 +365,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle11.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle11.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle11",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
@@ -389,10 +389,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.apex0.ServiceBundle12.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.apex0.ServiceBundle12.permissions",
+    src: "permissions.textproto",
     sub_dir: "ServiceBundle12",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 

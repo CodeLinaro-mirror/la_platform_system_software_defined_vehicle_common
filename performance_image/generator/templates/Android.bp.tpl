@@ -39,7 +39,7 @@ apex \{
         "{package_name}.manifest",
         "{package_name}.linker-config",
         {{- for bundle in bundles}}
-        "{package_name}.{bundle.name}.acl_policy",
+        "{package_name}.{bundle.name}.permissions",
         "{package_name}.{bundle.name}.orch_config",
         "{package_name}.{bundle.name}.health_config",
         {{- endfor}}
@@ -82,10 +82,10 @@ prebuilt_etc \{
 }
 
 prebuilt_etc \{
-    name: "{package_name}.{bundle.name}.acl_policy",
-    src: "acl.textproto",
+    name: "{package_name}.{bundle.name}.permissions",
+    src: "permissions.textproto",
     sub_dir: "{bundle.name}",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 

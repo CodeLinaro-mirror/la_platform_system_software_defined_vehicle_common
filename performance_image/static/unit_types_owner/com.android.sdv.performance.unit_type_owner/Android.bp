@@ -25,7 +25,7 @@ apex {
     prebuilts: [
         "com.android.sdv.performance.unit_type_owner.manifest",
         "com.android.sdv.performance.unit_type_owner.linker-config",
-        "com.android.sdv.performance.unit_type_owner.performance.unit_type_ownerServiceBundle.acl_policy",
+        "com.android.sdv.performance.unit_type_owner.performance.unit_type_ownerServiceBundle.permissions",
         "custom_modes_dispatcher.textproto",
     ],
     product_specific: true,
@@ -53,10 +53,10 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.performance.unit_type_owner.performance.unit_type_ownerServiceBundle.acl_policy",
-    src: "acl.textproto",
+    name: "com.android.sdv.performance.unit_type_owner.performance.unit_type_ownerServiceBundle.permissions",
+    src: "permissions.textproto",
     sub_dir: "PerformanceUnitTypeOwnerServiceBundle",
-    filename: "acl.textproto",
+    filename: "permissions.textproto",
     installable: false,
 }
 
