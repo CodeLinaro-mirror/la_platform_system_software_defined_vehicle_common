@@ -17,12 +17,12 @@
 
 subscriber {
   message: "com.android.sdv.performance.unit_type_owner.Performance"
-  topic: "com-android-sdv-performance-unit-type-owner-performance-unique"
+  topic: "performance-stress-test-topic"
 }
 
 publisher {
   message: "com.android.sdv.performance.unit_type_owner.Performance"
-  topic: "com-android-sdv-performance-unit-type-owner-performance-unique"
+  topic: "performance-stress-test-topic"
 }
 
 publisher { message: "com.android.sdv.health.ServiceHeartbeat" topic: "service-heartbeat" }

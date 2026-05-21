@@ -26,18 +26,24 @@ service_bundle {
   # Service bundle should register at HM for service heartbeat monitoring.
   client {
     service: "com.android.sdv.health.HealthMonitorRegistrationService"
+    channel: "health-monitor-registration-service"
   }
 
   # Only local HealthMonitor should be allowed to read service heartbeats.
   publisher {
     message: "com.android.sdv.health.ServiceHeartbeat"
+    topic: "service-heartbeat"
+    capacity: 2
   }
 
   publisher {
     message: "com.android.sdv.performance.unit_type_owner.Performance"
+    topic: "performance-stress-test-topic"
+    capacity: 2
   }
 
   subscriber {
     message: "com.android.sdv.performance.unit_type_owner.Performance"
+    topic: "performance-stress-test-topic"
   }
 }

@@ -35,5 +35,6 @@ service_bundle \{
 
   client \{
     service: "com.android.sdv.orchestrator.CustomStateService"
+    channel: "com-android-sdv-orchestrator-custom-state-service"
   }
 }
