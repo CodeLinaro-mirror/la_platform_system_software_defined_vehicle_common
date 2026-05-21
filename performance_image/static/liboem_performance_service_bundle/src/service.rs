@@ -29,14 +29,16 @@ use futures::Stream;
 use log::{debug, error, trace, warn};
 use protobuf::text_format;
 use protobuf::well_known_types::timestamp::Timestamp;
-use sdv_comms::id::ServiceFqin;
 use sdv_comms::ContextRef;
+use sdv_comms::id::ServiceFqin;
 use sdv_lifecycle_client::service_bundle::ServiceBundle;
+use sdv_mw_clientlib::{PublisherDescriptor, create_observer, create_publisher};
 use sdv_mw_rs_com_android_sdv_performance_performance_service_bundle::{
-    publisher::Variant as PerformancePubVariant, subscriber::Variant as PerformanceSubsVariant,
-    PerformanceServiceBundle as PerformanceServiceBundleMw,
+    PublisherDescriptors, SubscriberDescriptors,
 };
-use sdv_mw_rs_comms::{ClientOptions, Publisher, RpcClient, SubscribeOptions, UnitName};
+use sdv_mw_rs_comms::{
+    ClientAttributes, ClientOptions, Communicate, Publisher, RpcClient, SubscribeOptions, UnitName,
+};
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_performance_proto::perf_message::Performance as PerformanceMessage;
 use sdv_performance_proto::perf_message::Performance;
@@ -79,8 +81,7 @@ impl ServiceBundle for PerformanceServiceBundle {
         self.execution_thread = Some(std::thread::spawn(move || {
             runtime.block_on(async move {
                 let comms = Arc::new(SdvComms { context });
-                let mw = PerformanceServiceBundleMw::new(comms.clone()).await?;
-                let join_set = prepare_and_start_tasks(mw, comms, cancellation_token).await?;
+                let join_set = prepare_and_start_tasks(comms, cancellation_token).await?;
                 join_set.join_all().await;
                 anyhow::Ok(())
             })
@@ -106,7 +107,6 @@ impl ServiceBundle for PerformanceServiceBundle {
 }
 
 async fn prepare_and_start_tasks(
-    mut mw: PerformanceServiceBundleMw,
     comms: Arc<SdvComms>,
     cancellation_token: CancellationToken,
 ) -> anyhow::Result<tokio::task::JoinSet<()>> {
@@ -114,7 +114,7 @@ async fn prepare_and_start_tasks(
 
     // Prepare mw pubsub, returning early on cancel:
     let (publisher, subscription) = tokio::select! {
-        r = get_perf_topic_publisher_and_subscription(&mut mw) => {r}
+        r = get_perf_topic_publisher_and_subscription(&comms) => {r}
         _ = cancellation_token.cancelled() => {return Ok(futures_join_set);}
     }?;
 
@@ -133,8 +133,9 @@ async fn prepare_and_start_tasks(
     };
 
     let hm_task = {
+        let comms = Arc::clone(&comms);
         async move {
-            register_and_report_health(mw, comms, cancellation_token)
+            register_and_report_health(comms, cancellation_token)
                 .await
                 .unwrap_or_else(|err| error!("register_and_report_health returned error: {err:?}"));
         }
@@ -148,13 +149,13 @@ async fn prepare_and_start_tasks(
 }
 
 async fn register_health_reporting(
-    bundle: PerformanceServiceBundleMw,
+    comms: Arc<SdvComms>,
     fqin: &ServiceFqin,
     health_config: &HealthConfiguration,
+    vm_name: &str,
 ) -> anyhow::Result<HealthMonitorClient> {
-    let vm_name = fqin.get_sdv_vm_name();
     // Find RPC service. Retries for max 10 secs.
-    let rpc_client = wait_for_hm_rpc_to_be_available(bundle, vm_name)
+    let rpc_client = wait_for_hm_rpc_to_be_available(comms, vm_name)
         .instrument(tracing::span!(Level::INFO, "wait_for_hm_rpc_to_be_available"))
         .await?;
 
@@ -176,26 +177,30 @@ async fn register_health_reporting(
 }
 
 async fn get_perf_topic_publisher_and_subscription(
-    mw: &mut PerformanceServiceBundleMw,
+    comms: &SdvComms,
 ) -> anyhow::Result<(
     Publisher<Performance>,
     Pin<Box<dyn Stream<Item = Result<Vec<Performance>, SdvStatus>> + Send>>,
 )> {
-    let publisher = mw
-        .take_publisher(
-            PerformancePubVariant::<sdv_performance_proto::perf_message::Performance>::UNIQUE,
-        )
-        .ok_or(anyhow!("Failed to take publisher from mw bundle"))?;
+    let publisher = create_publisher::<PublisherDescriptor<Performance>>(
+        comms,
+        PublisherDescriptors::<Performance>::PERFORMANCE_STRESS_TEST_TOPIC,
+    )
+    .await?;
 
-    let subscription = mw
-        .create_observer(
-            PerformanceSubsVariant::<sdv_performance_proto::perf_message::Performance>::UNIQUE,
-            &SubscribeOptions::builder()
-                .read_on_subscribe(true)
-                .build()
-                .expect("Failure in creating subscriber"),
-        )
-        .await?;
+    let fqin = comms.context.get_self_fqin();
+    let local_vm_name = fqin.get_sdv_vm_name();
+
+    let subscription = create_observer(
+        comms,
+        SubscriberDescriptors::<Performance>::PERFORMANCE_STRESS_TEST_TOPIC,
+        &SubscribeOptions::builder()
+            .read_on_subscribe(true)
+            .vm_name(local_vm_name)
+            .build()
+            .expect("Failure in creating subscriber"),
+    )
+    .await?;
     Ok((publisher, subscription))
 }
 
@@ -290,24 +295,28 @@ fn proto_from_file(path: &str) -> Option<HealthConfiguration> {
 
 // Waits for the RPC client to become available on this or cross-VM.
 async fn wait_for_hm_rpc_to_be_available(
-    bundle: PerformanceServiceBundleMw,
+    comms: Arc<SdvComms>,
     vm_name: &str,
 ) -> SdvResult<HealthMonitorClient> {
     let sleep_duration = Duration::from_secs(1);
     let mut retries = 10;
     while retries > 0 {
-        let result = bundle
-            .create_rpc_client::<HealthMonitorClient>(
-                UnitName::builder()
-                    .vm_name(vm_name)
-                    .package_name("com.android.sdv.health")
-                    .bundle_name("HealthMonitorServiceBundle")
-                    .service_unit_name(HealthMonitorClient::DEFAULT_UNIT_NAME)
-                    .build()
-                    .expect("Invalid server unit name"),
-                ClientOptions::default(),
-            )
-            .await;
+        let server_unit_name = UnitName::builder()
+            .vm_name(vm_name)
+            .package_name("com.android.sdv.health")
+            .bundle_name("HealthMonitorServiceBundle")
+            .service_unit_name("health-monitor-registration-service")
+            .build()
+            .expect("Invalid server UnitName");
+
+        let attributes = ClientAttributes::builder()
+            .server_name(server_unit_name)
+            .client_options(ClientOptions::default())
+            .build()
+            .expect("Failed to build ClientAttributes");
+
+        let result = comms.create_client_transport(&attributes).await.map(HealthMonitorClient::new);
+
         if result.is_ok() {
             return result;
         }
@@ -318,21 +327,25 @@ async fn wait_for_hm_rpc_to_be_available(
 }
 
 async fn register_and_report_health(
-    mut mw: PerformanceServiceBundleMw,
     comms: Arc<SdvComms>,
     cancellation_token: CancellationToken,
 ) -> anyhow::Result<()> {
     let fqin = comms.context.get_self_fqin();
+    let vm_name = fqin.get_sdv_vm_name();
     let health_config = read_health_configuration(&fqin);
     let tick_period = Duration::from_millis(health_config.period_ms);
-    let publisher: Publisher<ServiceHeartbeat> = mw
-        .take_publisher(PerformancePubVariant::<health_api::health_topic::ServiceHeartbeat>::UNIQUE)
-        .expect("Failed to create publisher for service heartbeat");
+    let publisher = create_publisher::<PublisherDescriptor<ServiceHeartbeat>>(
+        &*comms,
+        PublisherDescriptors::<ServiceHeartbeat>::SERVICE_HEARTBEAT,
+    )
+    .await?;
 
+    let comms_clone = Arc::clone(&comms);
+    let vm_name_clone = vm_name.to_string();
     let rpc_client: HealthMonitorClient = cancellation_token
-        .run_until_cancelled(
-            async move { register_health_reporting(mw, &fqin, &health_config).await },
-        )
+        .run_until_cancelled(async move {
+            register_health_reporting(comms_clone, &fqin, &health_config, &vm_name_clone).await
+        })
         .await
         .ok_or(anyhow!("HM reporting task already cancelled on client registration"))??;
 

@@ -16,14 +16,11 @@
 //! Sample used to send custom updates to the performance_control mode.
 
 use com_android_sdv_orchestrator_custom_state_service_rpc::Client;
-use protobuf::well_known_types::timestamp::Timestamp;
 use protobuf::MessageField;
-use sdv_comms::id::ServiceFqin;
+use protobuf::well_known_types::timestamp::Timestamp;
 use sdv_comms::ContextRef;
-use sdv_mw_rs_com_android_sdv_performance_unit_type_owner_performance_unit_type_owner_service_bundle::PerformanceUnitTypeOwnerServiceBundle;
-use sdv_mw_rs_comms::ClientOptions;
-use sdv_mw_rs_comms::RpcClient;
-use sdv_mw_rs_comms::UnitName;
+use sdv_comms::id::ServiceFqin;
+use sdv_mw_rs_comms::{ClientAttributes, ClientOptions, Communicate, RpcClient, UnitName};
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_orch_api_stable::local_custom_modes::SetCustomStateRequest;
 use std::env;
@@ -43,19 +40,23 @@ fn create_context() -> ContextRef {
 }
 
 async fn create_client(comms: SdvComms) -> Client {
-    let client = PerformanceUnitTypeOwnerServiceBundle::new(Arc::new(comms.clone())).await.unwrap();
-    let rpc_client: Result<_, _> = client
-        .create_rpc_client::<Client>(
-            UnitName::builder()
-                .vm_name(comms.context.get_self_fqin().get_sdv_vm_name())
-                .package_name("com.android.sdv.orchestrator")
-                .bundle_name("OrchestratorServiceBundle")
-                .service_unit_name(Client::DEFAULT_UNIT_NAME)
-                .build()
-                .expect("Invalid server UnitName"),
-            ClientOptions::default(),
-        )
-        .await;
+    let fqin = comms.context.get_self_fqin();
+    let vm_name = fqin.get_sdv_vm_name();
+    let server_unit_name = UnitName::builder()
+        .vm_name(vm_name)
+        .package_name("com.android.sdv.orchestrator")
+        .bundle_name("OrchestratorServiceBundle")
+        .service_unit_name(Client::DEFAULT_UNIT_NAME)
+        .build()
+        .expect("Invalid server UnitName");
+
+    let attributes = ClientAttributes::builder()
+        .server_name(server_unit_name)
+        .client_options(ClientOptions::default())
+        .build()
+        .expect("Failed to build ClientAttributes");
+
+    let rpc_client = comms.create_client_transport(&attributes).await.map(Client::new);
     if let Err(ref err) = rpc_client {
         panic!(
             "Could not create RPC client for sending custom modes to orchestrator with error: {err:?}"
