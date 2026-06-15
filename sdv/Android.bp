@@ -47,7 +47,6 @@ rust_library {
         // status
         "libsdv_status_rs",
     ],
-    system_ext_specific: true,
     product_available: true,
     vendor_available: true,
     apex_available: [
