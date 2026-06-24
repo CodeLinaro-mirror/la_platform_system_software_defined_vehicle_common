@@ -44,7 +44,6 @@ rust_library {
         "libfutures",
         "libsdv_performance_proto",
         "libhealth_api",
-        "libcom_android_sdv_health_health_monitor_registration_service_rpc_rs",
         "libsdv_proto_reflection_rs",
     ],
     apex_available: [

@@ -30,11 +30,6 @@
 instance_config \{
   key: "instance0"
   value \{
-    health_config \{
-        initial_delay_ms: 100
-        period_ms: 40
-        num_periods: 5
-        task_duration_ms: 100
-    }
+    health_config \{ initial_delay_ms: 100 period_ms: 40 num_periods: 5 task_duration_ms: 100 }
   }
 }

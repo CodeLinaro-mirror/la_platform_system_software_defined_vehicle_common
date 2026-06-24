@@ -23,12 +23,6 @@ package: "com.android.sdv.performance"
 service_bundle {
   name: "PerformanceServiceBundle"
 
-  # Service bundle should register at HM for service heartbeat monitoring.
-  client {
-    service: "com.android.sdv.health.HealthMonitorRegistrationService"
-    channel: "health-monitor-registration-service"
-  }
-
   # Only local HealthMonitor should be allowed to read service heartbeats.
   publisher {
     message: "com.android.sdv.health.ServiceHeartbeat"
