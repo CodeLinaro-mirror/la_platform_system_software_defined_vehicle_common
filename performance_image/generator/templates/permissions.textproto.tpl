@@ -39,5 +39,3 @@ publisher \{
 }
 
 publisher \{ message: "com.android.sdv.health.ServiceHeartbeat" topic: "service-heartbeat" }
-
-client \{ service: "com.android.sdv.health.HealthMonitorRegistrationService" channel: "health-monitor-registration-service" }
