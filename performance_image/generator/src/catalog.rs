@@ -17,9 +17,9 @@
 
 use std::path::PathBuf;
 
+use crate::ImageContext;
 use crate::path_from_perf_image_root;
 use crate::write_bytes_to_file;
-use crate::ImageContext;
 use std::fs;
 use std::process::{Command, Stdio};
 use tinytemplate::TinyTemplate;

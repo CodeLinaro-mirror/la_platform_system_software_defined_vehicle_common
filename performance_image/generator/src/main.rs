@@ -76,19 +76,28 @@ fn import_templates(tt: &mut TinyTemplate, templates_dir: PathBuf) -> anyhow::Re
         .filter_map(|e| e.ok())
         .filter(|e| e.file_type().is_file())
         .filter(|e| e.path().extension().is_some_and(|ext| ext == "tpl"))
-        .try_for_each(|e| {
-            tt.add_template(
-                e.path()
-                    .strip_prefix(&templates_dir)
-                    .ok()?
-                    .to_str()?
-                    .strip_suffix(".tpl")?
-                    .to_string()
-                    .leak::<'static>(),
-                fs::read_to_string(e.path()).ok()?.leak::<'static>(),
-            )
-            .ok()
-        });
+        .try_for_each(|e| -> anyhow::Result<()> {
+            let path = e.path();
+            let relative_path = path
+                .strip_prefix(&templates_dir)
+                .map_err(|_| anyhow!("Failed to strip prefix for {:?}", path))?;
+            let name = relative_path
+                .to_str()
+                .ok_or_else(|| anyhow!("Non-UTF8 path {:?}", relative_path))?
+                .strip_suffix(".tpl")
+                .ok_or_else(|| anyhow!("Missing .tpl suffix for {:?}", relative_path))?
+                .to_string()
+                .leak::<'static>();
+
+            let content = fs::read_to_string(path)
+                .map_err(|err| anyhow!("Failed to read template {:?}: {}", path, err))?
+                .leak::<'static>();
+
+            tt.add_template(name, content)
+                .map_err(|err| anyhow!("Failed to parse template {:?}: {}", path, err))?;
+
+            Ok(())
+        })?;
 
     Ok(())
 }

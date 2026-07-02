@@ -24,10 +24,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# proto-file: //system/software_defined_vehicle/health_monitor/catalog/health_config.proto
-# proto-message: HealthConfiguration
+# proto-file: system/software_defined_vehicle/health_monitor/catalog/health_config.proto
+# proto-message: ServiceBundleHealthConfiguration
 
-initial_delay_ms: 100
-period_ms: 40
-num_periods: 5
-task_duration_ms: 100
+instance_config \{
+  key: "instance0"
+  value \{
+    health_config \{ initial_delay_ms: 100 period_ms: 40 num_periods: 5 task_duration_ms: 100 }
+  }
+}

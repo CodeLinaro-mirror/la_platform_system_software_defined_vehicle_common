@@ -14,18 +14,11 @@
  * limitations under the License.
  */
 
-use com_android_sdv_health_health_monitor_registration_service_rpc::Client as HealthMonitorClient;
 use futures::StreamExt;
-use health_api::{
-    health_config::HealthConfiguration,
-    health_monitor_registration_service::{
-        RegisterConfigurationRequest, UnregisterConfigurationRequest,
-    },
-    health_topic::ServiceHeartbeat,
-};
+use health_api::{health_config::HealthConfiguration, health_topic::ServiceHeartbeat};
 
-use anyhow::anyhow;
 use futures::Stream;
+use health_api::health_config::ServiceBundleHealthConfiguration;
 use log::{debug, error, trace, warn};
 use protobuf::text_format;
 use protobuf::well_known_types::timestamp::Timestamp;
@@ -36,13 +29,12 @@ use sdv_mw_clientlib::{PublisherDescriptor, create_observer, create_publisher};
 use sdv_mw_rs_com_android_sdv_performance_performance_service_bundle::{
     PublisherDescriptors, SubscriberDescriptors,
 };
-use sdv_mw_rs_comms::{
-    ClientAttributes, ClientOptions, Communicate, Publisher, RpcClient, SubscribeOptions, UnitName,
-};
+use sdv_mw_rs_comms::{Publisher, SubscribeOptions};
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_performance_proto::perf_message::Performance as PerformanceMessage;
 use sdv_performance_proto::perf_message::Performance;
-use sdv_status_rs::{SdvResult, SdvStatus, SdvStatusCode};
+use sdv_status_rs::SdvStatus;
+use std::mem;
 use std::path::PathBuf;
 use std::pin::Pin;
 use std::sync::Arc;
@@ -50,8 +42,6 @@ use std::thread::JoinHandle;
 use std::time::Duration;
 use tokio::time;
 use tokio_util::sync::CancellationToken;
-use tracing::Instrument;
-use tracing::Level;
 
 /// Sample implementation of the [sdv_lifecycle_client::service_bundle::ServiceBundle] interface.
 pub struct PerformanceServiceBundle {
@@ -135,9 +125,9 @@ async fn prepare_and_start_tasks(
     let hm_task = {
         let comms = Arc::clone(&comms);
         async move {
-            register_and_report_health(comms, cancellation_token)
+            report_aliveness_heartbeat(comms, cancellation_token)
                 .await
-                .unwrap_or_else(|err| error!("register_and_report_health returned error: {err:?}"));
+                .unwrap_or_else(|err| error!("report_aliveness_heartbeat returned error: {err:?}"));
         }
     };
 
@@ -146,34 +136,6 @@ async fn prepare_and_start_tasks(
     futures_join_set.spawn(hm_task);
 
     Ok(futures_join_set)
-}
-
-async fn register_health_reporting(
-    comms: Arc<SdvComms>,
-    fqin: &ServiceFqin,
-    health_config: &HealthConfiguration,
-    vm_name: &str,
-) -> anyhow::Result<HealthMonitorClient> {
-    // Find RPC service. Retries for max 10 secs.
-    let rpc_client = wait_for_hm_rpc_to_be_available(comms, vm_name)
-        .instrument(tracing::span!(Level::INFO, "wait_for_hm_rpc_to_be_available"))
-        .await?;
-
-    debug!("Registering health configuration: {health_config:?}");
-    rpc_client
-        .RegisterConfiguration(&RegisterConfigurationRequest {
-            config: Some(health_config.clone()).into(),
-            ..Default::default()
-        })
-        .instrument(tracing::span!(
-            Level::INFO,
-            "register_for_health_monitoring",
-            self_fqin = fqin.to_string(),
-            hm_conf_period_ms = health_config.period_ms,
-            hm_conf_num_periods = health_config.num_periods
-        ))
-        .await?;
-    Ok(rpc_client)
 }
 
 async fn get_perf_topic_publisher_and_subscription(
@@ -263,8 +225,9 @@ fn read_health_configuration(fqin: &ServiceFqin) -> HealthConfiguration {
     absolute_path.push(fqin.get_sdv_package_name());
     absolute_path.push(health_config_path);
 
-    let hc = match proto_from_file(
+    let hc = match health_config_from_file(
         absolute_path.to_str().expect("Failed to read health configuration path"),
+        fqin.get_service_instance_name(),
     ) {
         Some(x) => x,
         None => panic!("Unable to parse health config file: {}", absolute_path.display()),
@@ -275,63 +238,30 @@ fn read_health_configuration(fqin: &ServiceFqin) -> HealthConfiguration {
     hc
 }
 
-fn proto_from_file(path: &str) -> Option<HealthConfiguration> {
+fn health_config_from_file(path: &str, instance_name: &str) -> Option<HealthConfiguration> {
     let path_contents = Option::Some(path).and_then(|path| std::fs::read_to_string(path).ok());
 
     if path_contents.is_none() {
         warn!("Failed to read health configuration file: {path}");
     }
 
-    let proto = path_contents
-        .and_then(|content| text_format::parse_from_str::<HealthConfiguration>(&content).ok());
-
-    if proto.is_none() {
-        warn!("Failed to parse health configuration file: {path}");
-    } else {
-        debug!("Successfully parsed health configuration file: {path}");
-    }
-    proto
+    path_contents
+        .and_then(|content| {
+            text_format::parse_from_str::<ServiceBundleHealthConfiguration>(&content).ok()
+        })
+        .and_then(|mut c| c.instance_config.remove(instance_name))
+        .and_then(|mut c| mem::take(&mut c.health_config).into_option())
+        .or_else(|| {
+            error!("Could not parse health config");
+            None
+        })
 }
 
-// Waits for the RPC client to become available on this or cross-VM.
-async fn wait_for_hm_rpc_to_be_available(
-    comms: Arc<SdvComms>,
-    vm_name: &str,
-) -> SdvResult<HealthMonitorClient> {
-    let sleep_duration = Duration::from_secs(1);
-    let mut retries = 10;
-    while retries > 0 {
-        let server_unit_name = UnitName::builder()
-            .vm_name(vm_name)
-            .package_name("com.android.sdv.health")
-            .bundle_name("HealthMonitorServiceBundle")
-            .service_unit_name("health-monitor-registration-service")
-            .build()
-            .expect("Invalid server UnitName");
-
-        let attributes = ClientAttributes::builder()
-            .server_name(server_unit_name)
-            .client_options(ClientOptions::default())
-            .build()
-            .expect("Failed to build ClientAttributes");
-
-        let result = comms.create_client_transport(&attributes).await.map(HealthMonitorClient::new);
-
-        if result.is_ok() {
-            return result;
-        }
-        retries -= 1;
-        time::sleep(sleep_duration).await;
-    }
-    Err(SdvStatus::new(SdvStatusCode::DeadlineExceeded))
-}
-
-async fn register_and_report_health(
+async fn report_aliveness_heartbeat(
     comms: Arc<SdvComms>,
     cancellation_token: CancellationToken,
 ) -> anyhow::Result<()> {
     let fqin = comms.context.get_self_fqin();
-    let vm_name = fqin.get_sdv_vm_name();
     let health_config = read_health_configuration(&fqin);
     let tick_period = Duration::from_millis(health_config.period_ms);
     let publisher = create_publisher::<PublisherDescriptor<ServiceHeartbeat>>(
@@ -340,14 +270,7 @@ async fn register_and_report_health(
     )
     .await?;
 
-    let comms_clone = Arc::clone(&comms);
-    let vm_name_clone = vm_name.to_string();
-    let rpc_client: HealthMonitorClient = cancellation_token
-        .run_until_cancelled(async move {
-            register_health_reporting(comms_clone, &fqin, &health_config, &vm_name_clone).await
-        })
-        .await
-        .ok_or(anyhow!("HM reporting task already cancelled on client registration"))??;
+    tracing::info!(fqin = %fqin, "implicit_health_monitoring_registration");
 
     cancellation_token
         .run_until_cancelled(async move {
@@ -364,10 +287,6 @@ async fn register_and_report_health(
         })
         .await;
 
-    // This will be triggered if the service bundle receives on_stop() as the cancellation token would be set.
-    rpc_client
-        .UnregisterConfiguration(&UnregisterConfigurationRequest { ..Default::default() })
-        .await?;
     Ok(())
 }
 
