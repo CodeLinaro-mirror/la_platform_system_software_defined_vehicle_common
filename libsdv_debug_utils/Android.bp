@@ -26,6 +26,7 @@ rust_defaults {
         "google.sdv.agent-rust",
         "libbinder_rs",
         "liblog_rust",
+        "libtokio",
     ],
 }
 
