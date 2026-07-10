@@ -128,15 +128,14 @@ impl DebugManager {
         let _ = writer.write(delimiter);
         let _ = writeln!(writer, "INTERNAL STATE REPORTERS:\n");
 
-        self.reporters.lock().unwrap().iter().for_each(|data| {
-            let _ = writeln!(writer, "*NAME: {}\n*REPORT:", data.0);
-            let reporter = data.1.upgrade();
-            if let Some(reporter) = reporter {
+        self.reporters.lock().unwrap().retain(|(name, reporter)| match reporter.upgrade() {
+            Some(reporter) => {
+                let _ = writeln!(writer, "*NAME: {name}\n*REPORT:");
                 let _ = reporter.dump(writer, args);
-            } else {
-                let _ = writer.write(b"DROPPED!\n");
+                let _ = writer.write(delimiter);
+                true
             }
-            let _ = writer.write(delimiter);
+            None => false,
         });
         Ok(())
     }
@@ -271,6 +270,44 @@ mod tests {
         assert!(writer.output.contains(expected_report_1));
         assert!(writer.output.contains(expected_reporter_name_2));
         assert!(writer.output.contains(expected_report_2));
+    }
+
+    #[test]
+    fn test_dropped_reporter() {
+        // GIVEN
+        struct SimpleReporter(&'static str);
+        impl DumpStateReporter for SimpleReporter {
+            fn dump(&self, writer: &mut dyn Write, _args: &[&CStr]) -> Result<(), Error> {
+                write!(writer, "{}", self.0)
+            }
+        }
+
+        let expected_agent_name = "test_agent";
+        let manager = Arc::new(DebugManager::new(expected_agent_name));
+        let binder = DebugBinder { manager: Arc::clone(&manager) };
+        let mut writer = StringWriter { output: String::new() };
+        let reporter = Arc::new(SimpleReporter("SHOULD_NOT_BE_SHOWN"));
+        manager.add_reporter("TemporaryReporter", &reporter);
+
+        // WHEN
+        binder.dump(&mut writer, &[]).unwrap();
+
+        // THEN
+        assert!(writer.output.contains("TemporaryReporter"));
+        assert!(writer.output.contains("SHOULD_NOT_BE_SHOWN"));
+        assert!(writer.output.contains(expected_agent_name));
+
+        // Drop the reporter
+        writer.output.clear();
+        drop(reporter);
+
+        // WHEN
+        binder.dump(&mut writer, &[]).unwrap();
+
+        // THEN
+        assert!(!writer.output.contains("TemporaryReporter"));
+        assert!(!writer.output.contains("SHOULD_NOT_BE_SHOWN"));
+        assert!(writer.output.contains(expected_agent_name));
     }
 
     #[test]
