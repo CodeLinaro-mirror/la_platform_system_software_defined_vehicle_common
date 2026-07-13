@@ -16,6 +16,7 @@
 //! A thin wrapper library around binder connection api, allowing to:
 //!  - observe agent state for dumpsys reporting without influencing its state or its lifecycle
 //!  - handle shell commands (arbitrary agent-specific CLI)
+
 pub use binder::ProcessState;
 use google_sdv_agent::aidl::google::sdv::agent::ISdvAgent::{BnSdvAgent, ISdvAgent};
 use log::warn;
@@ -25,6 +26,8 @@ use std::{
     io::{Error, Write},
     sync::{Arc, Mutex, Weak},
 };
+
+pub mod well_known_reporters;
 
 /// Allows adding of an arbitrary number of state reporters to the
 /// dump report, without affecting the lifecycle of the state reporters themselves.
@@ -79,14 +82,13 @@ impl DebugManager {
     }
 
     /// Add DumpStateReporter to DebugManager
-    pub fn add_reporter(
+    pub fn add_reporter<T: DumpStateReporter + 'static>(
         &self,
         name_tag: &'static str,
-        reporter: &Arc<impl DumpStateReporter + 'static>,
+        reporter: Weak<T>,
     ) {
         let mut reporters = self.reporters.lock().unwrap();
-        let weak_ref_reporter = Arc::downgrade(reporter) as Weak<dyn DumpStateReporter>;
-        reporters.push((name_tag, weak_ref_reporter));
+        reporters.push((name_tag, reporter));
     }
 
     /// Set shell command handler
@@ -254,8 +256,8 @@ mod tests {
 
         let reporter_1 = Arc::new(SimpleReporter(expected_report_1));
         let reporter_2 = Arc::new(SimpleReporter(expected_report_2));
-        manager.add_reporter(expected_reporter_name_1, &reporter_1);
-        manager.add_reporter(expected_reporter_name_2, &reporter_2);
+        manager.add_reporter(expected_reporter_name_1, Arc::downgrade(&reporter_1));
+        manager.add_reporter(expected_reporter_name_2, Arc::downgrade(&reporter_2));
         manager.set_agent_state(expected_agent_state);
 
         let mut writer = StringWriter { output: String::new() };
@@ -287,7 +289,7 @@ mod tests {
         let binder = DebugBinder { manager: Arc::clone(&manager) };
         let mut writer = StringWriter { output: String::new() };
         let reporter = Arc::new(SimpleReporter("SHOULD_NOT_BE_SHOWN"));
-        manager.add_reporter("TemporaryReporter", &reporter);
+        manager.add_reporter("TemporaryReporter", Arc::downgrade(&reporter));
 
         // WHEN
         binder.dump(&mut writer, &[]).unwrap();

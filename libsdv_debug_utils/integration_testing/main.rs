@@ -15,8 +15,8 @@
  */
 //! Creates binder connection implementing dump() via libsdv_debug_utils. Used as part of python e2e test
 use sdv_debug_utils::{DebugBinderConnection, DumpStateReporter, ShellCommandHandler};
-use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicI32, Ordering};
 const BINDER_AND_LOG_TAG: &str = "libsdv_debug_e2e_test";
 
 fn main() {
@@ -26,7 +26,7 @@ fn main() {
         BINDER_AND_LOG_TAG,
     );
     let calculator = Arc::new(Calculator { calculator_state: AtomicI32::new(0) });
-    dm.add_reporter("State reporter", &calculator);
+    dm.add_reporter("State reporter", Arc::downgrade(&calculator));
     dm.set_shell_command_handler(calculator);
     sdv_debug_utils::ProcessState::join_thread_pool();
 }
